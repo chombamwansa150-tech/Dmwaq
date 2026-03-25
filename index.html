@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mwansa Tech Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <span class="logo-mark">M</span>
+      <div>
+        <span class="logo-name">Mwansa Tech</span>
+        <span class="logo-tagline">Zambia's Store</span>
+      </div>
+    </div>
+    <nav class="header-actions">
+      <button class="btn-ghost" onclick="adminLogin()">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        Admin
+      </button>
+      <button class="btn-cart" onclick="toggleCart()">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        Cart
+        <span class="cart-badge" id="cart-count">0</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="page-hero">
+    <h1>Latest Tech,<br><em>Delivered to You</em></h1>
+    <p>Quality electronics with fast delivery across Zambia</p>
+  </div>
+  <section id="product-list" class="products"></section>
+</main>
+
+<!-- OVERLAYS -->
+<div id="modal-overlay"  class="overlay hidden" onclick="closeModal()"></div>
+<div id="cart-overlay"   class="overlay hidden" onclick="toggleCart()"></div>
+<div id="admin-overlay"  class="overlay hidden" onclick="toggleAdmin()"></div>
+
+<!-- PRODUCT MODAL -->
+<div id="product-modal" class="modal hidden"></div>
+
+<!-- CART -->
+<aside id="cart-sidebar" class="cart hidden">
+  <div class="panel-header">
+    <h2>Your Cart</h2>
+    <button class="close-btn" onclick="toggleCart()">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      Close
+    </button>
+  </div>
+  <div id="cart-items" class="cart-items"></div>
+  <div class="cart-total"></div>
+  <div class="cart-form">
+    <label class="form-label">Your Name</label>
+
+<label class="form-label">Your Phone Number</label>
+<input id="phone" class="form-input" placeholder="e.g. 097XXXXXXX">
+
+    <input id="name" class="form-input" placeholder="e.g. John Mwansa">
+    <label class="form-label">Delivery Location</label>
+    <select id="location" class="form-input">
+      <option>Lusaka</option><option>Ndola</option><option selected>Kitwe</option>
+      <option>Kasama</option><option>Livingstone</option><option>Kafue</option>
+      <option>Monze</option><option>Chipata</option><option>Kapiri</option><option>Mazabuka</option>
+    </select>
+    <button onclick="checkout()" class="btn-primary checkout-btn">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 22C6.486 22 2 17.514 2 12S6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
+      Order via WhatsApp
+    </button>
+  </div>
+</aside>
+
+<!-- ADMIN PANEL -->
+<aside id="admin-panel" class="admin hidden">
+  <div class="panel-header">
+    <h2>Admin Panel</h2>
+    <button class="close-btn danger" onclick="logout()">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      Logout
+    </button>
+  </div>
+
+  <div class="admin-scroll">
+    <div class="admin-section">
+      <h3 class="section-label">Add New Product</h3>
+      <input id="p-name"  class="form-input" placeholder="Product Name">
+      <input id="p-price" class="form-input" placeholder="Price (K)" type="number">
+      <input id="p-desc"  class="form-input" placeholder="Short description">
+
+      <label class="form-label" style="margin-top:14px">Product Images (up to 3)</label>
+      <div class="upload-grid">
+        <label class="upload-slot" id="slot-0">
+          <input type="file" accept="image/*" onchange="handleImageUpload(0,this)" class="hidden-file">
+          <div class="upload-placeholder" id="ph-0">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span>Photo 1</span>
+          </div>
+          <img id="preview-0" class="upload-preview hidden" alt="">
+          <button type="button" id="remove-0" class="remove-img hidden" onclick="removeImage(0,event)">✕</button>
+        </label>
+        <label class="upload-slot" id="slot-1">
+          <input type="file" accept="image/*" onchange="handleImageUpload(1,this)" class="hidden-file">
+          <div class="upload-placeholder" id="ph-1">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span>Photo 2</span>
+          </div>
+          <img id="preview-1" class="upload-preview hidden" alt="">
+          <button type="button" id="remove-1" class="remove-img hidden" onclick="removeImage(1,event)">✕</button>
+        </label>
+        <label class="upload-slot" id="slot-2">
+          <input type="file" accept="image/*" onchange="handleImageUpload(2,this)" class="hidden-file">
+          <div class="upload-placeholder" id="ph-2">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span>Photo 3</span>
+          </div>
+          <img id="preview-2" class="upload-preview hidden" alt="">
+          <button type="button" id="remove-2" class="remove-img hidden" onclick="removeImage(2,event)">✕</button>
+        </label>
+      </div>
+
+      <button onclick="addProduct()" class="btn-primary" style="margin-top:14px">Add Product</button>
+    </div>
+
+    <div class="admin-section">
+      <h3 class="section-label">Manage Products</h3>
+      <div id="admin-products"></div>
+    </div>
+  </div>
+</aside>
+
+<script src="script.js"></script>
+</body>
+</html>
